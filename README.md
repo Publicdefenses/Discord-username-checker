@@ -90,7 +90,8 @@ python -m pip install aiohttp
 
 Download the project
 
-git clone https://github.com/PublicDefenses/discord-checker.git
+git clone 
+https://github.com/Publicdefenses/Discord-username-checker.git
 cd discord-checker
 
 Run
