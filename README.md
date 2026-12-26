@@ -1,6 +1,6 @@
 DISCORD CHECKER
 
-NEW FIX VERSION FOR PC win10/11 
+NEW FIX VERSION FOR PC win10/11 / termux 
 
 https://github.com/Publicdefenses/Discord-username-checker/releases/tag/Discord
 
@@ -51,9 +51,9 @@ We do not want this to be an Android-only project. We want people using computer
 
 Platform	Current status
 Android / Termux	Tested by the developer
-Windows 10 / 11	Compatibility testing needed
-Linux distributions	Compatibility testing needed
-macOS	Compatibility testing needed
+Windows 10 / 11	Compatibility testing works
+Linux distributions	Compatibility testing works
+macOS	Compatibility testing needed 
 Other Python-compatible environments	Compatibility testing needed
 
 Important: Android Termux is the environment currently tested by the developer. Other platforms are welcome to try the project, but their compatibility has not yet been confirmed.
