@@ -1,5 +1,10 @@
 DISCORD CHECKER
 
+NEW FIX VERSION FOR PC win10/11 
+
+https://github.com/Publicdefenses/Discord-username-checker/releases/tag/Discord
+
+
 A free, open-source Discord username availability checker.
 
 Developed by PublicDefenses
