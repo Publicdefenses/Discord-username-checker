@@ -92,8 +92,9 @@ Download the project
 
 git clone 
 https://github.com/Publicdefenses/Discord-username-checker.git
-is
-cd the folder or if you downloaded .py do nano sniper.py paste the code after that, if you don’t have everything, it will automatically download it for you and then it will start up
+
+
+cd the folder or if you downloaded .py do nano sniper.py paste the code after that python sniper.py if you don’t have everything, it will automatically download it for you and then it will start up
 
 Run
 
