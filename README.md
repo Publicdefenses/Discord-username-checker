@@ -1,265 +1,348 @@
-DISCORD CHECKER
+👻 PublicDefenses — Discord Username Checker (Sniper)
 
-NEW FIX VERSION FOR PC win10/11 / termux 
+A cross-platform Discord username checking and monitoring tool built by PublicDefenses.
 
-https://github.com/Publicdefenses/Discord-username-checker/releases/tag/Discord
+Sniper combines a classic terminal interface with a modern locally hosted web dashboard, batch operations, proxy configuration, session monitoring, and result history.
 
+🖥️ Platform Compatibility
 
-A free, open-source Discord username availability checker.
+Platform	Compatibility
+Android / Termux	Tested
+Windows 10	Tested
+Linux	Expected to work; not officially tested
 
-Developed by PublicDefenses
-
-DISCORD CHECKER is an open-source Python project designed to make checking Discord username availability accessible to everyone. The goal is to provide a useful, straightforward tool without forcing people to pay for basic functionality or locking useful features behind unnecessary subscriptions.
-
-This project is being developed by one independent developer with the assistance of AI. We believe in being transparent about how the project is made, what works, what is still being developed, and what needs improvement.
-
-This is the first public release, and there is much more planned.
+Android users: Root access is NOT required.
 
 ⸻
 
-What does DISCORD CHECKER do?
+✨ Features
 
-The current version provides a command-line username availability checker with asynchronous requests and result tracking.
+1. Dual Interface System
 
-Current features
+When Sniper launches, you can choose between two interfaces.
 
-* Check individual Discord usernames.
-* Check multiple usernames from a text file.
-* Run asynchronous username checks.
-* Configure concurrency.
-* Configure request delays.
-* Configure request timeouts.
-* Handle HTTP 429 rate-limit responses with retry and backoff handling.
-* Load usernames from custom wordlists.
-* Save available usernames to timestamped result files.
-* Save taken usernames to timestamped result files.
-* Record errors in JSON files.
-* Display progress while checking.
-* Run without the progress display using --no-progress.
-* Choose an output directory.
-* Use command-line arguments instead of navigating complicated menus.
+Classic Terminal
 
-The project is designed to be lightweight and usable from a regular terminal.
+* Original terminal-based interface.
+* Checking progress and statistics.
+* Results and session information.
+* Terminal-based controls.
+
+Modern Web Dashboard
+
+* Locally hosted web interface.
+* Modern security-dashboard-inspired design.
+* Live session statistics.
+* Batch operation monitoring.
+* Results and activity views.
+* Database history.
+* Saved settings and configuration.
+* Startup update notification explaining changes and ongoing fixes.
+
+The web dashboard runs locally on your device. It does not require a public server or hosting subscription.
+
+2. Batch Operations
+
+* Process usernames from a checking queue.
+* Track completed and pending entries.
+* Display checking results.
+* Record response times.
+* Monitor session progress.
+* Keep a history of results.
+* Avoid automatically restarting completed batches.
+
+3. Proxy Support
+
+Sniper includes additional proxy configuration support.
+
+Bring Your Own Proxy (BYOP)
+
+* Configure your own proxy details.
+* Optional proxy usage.
+* No proxy subscription is included.
+* Users supply and manage their own proxies.
+* Proxy configuration is separate from the checking process.
+
+Only use proxies you own or are authorized to use. Proxy support does not bypass Discord rate limits or access restrictions.
+
+4. Results and Database History
+
+* Track checking results.
+* Record response times.
+* Maintain database history.
+* View session activity.
+* Keep failed requests separate from confirmed results.
+
+5. Webhook Notifications
+
+Webhook functionality is part of the project.
+
+The Webhook Center on the web dashboard is temporarily disabled while we investigate and repair its configuration and testing functionality.
 
 ⸻
 
-Compatibility & Testing
+🚧 Current Bugs, Errors & Fixes in Progress
 
-One of the main goals of this project is to make DISCORD CHECKER available to as many people as possible.
+We want to be transparent about the current development status. Some features are temporarily disabled because they need additional work.
 
-We do not want this to be an Android-only project. We want people using computers, phones, and other Python-compatible environments to have the opportunity to use it.
+1. Web Single Checker
 
-Platform	Current status
-Android / Termux	Tested by the developer
-Windows 10 / 11	Compatibility testing works
-Linux distributions	Compatibility testing works
-macOS	Compatibility testing needed 
-Other Python-compatible environments	Compatibility testing needed
+Under maintenance
 
-Important: Android Termux is the environment currently tested by the developer. Other platforms are welcome to try the project, but their compatibility has not yet been confirmed.
+Current issue:
 
-The project uses Python and cross-platform libraries. However, different terminal environments, Python installations, permissions, and network configurations can affect compatibility.
+* The web-based Single Checker is temporarily unavailable.
+* Its web API checking endpoint is disabled while the functionality is being repaired.
+* We are working on restoring reliable checking and accurate result reporting.
 
-Run into an error?
+What we’re fixing:
 
-If you decide to try DISCORD CHECKER and run into any problems, please don’t hesitate to let us know!
+* Single-check functionality.
+* Request and response handling.
+* Accurate availability reporting.
+* Error handling and response-time reporting.
 
-Please report errors, bugs, and compatibility problems in the GitHub Issues section.
+2. Webhook Center
 
-When submitting an issue, please include:
+Under maintenance
 
-* Your device and operating system.
-* Your Python version.
-* What you were trying to do.
-* The error message or screenshot, with private information removed.
+Known error encountered:
 
-We’ll review reported issues, investigate what’s causing them, and work on fixes and improvements.
+HTTP 400 — Bad Request
+Discord Error Code: 50067
+Invalid request origin
 
-Even if your device or operating system isn’t fully supported yet, we’d still appreciate you testing it. Your feedback helps us expand compatibility and make the project better for everyone.
+What we’re fixing:
 
-If something doesn’t work right now, that doesn’t mean it will stay that way. Expanding support for more devices and environments is part of our ongoing development.
+* Webhook configuration.
+* Webhook testing.
+* Discord request compatibility.
+* Request header handling.
+* Proper delivery confirmation.
+* Error reporting when Discord rejects a request.
+
+The goal is to ensure the dashboard only reports successful delivery when Discord actually confirms it.
+
+Important: Existing saved webhook configuration is preserved. The temporary maintenance status does not mean your saved webhook settings have been intentionally deleted.
+
+3. Dashboard Maintenance
+
+While these features are being repaired:
+
+* Single Checker remains visible with a FIXING indicator.
+* Webhook Center remains visible with a FIXING indicator.
+* Related web API actions are temporarily blocked.
+* Batch Operations remain available.
+* Results and Database History remain available.
+* Existing settings and saved configuration are preserved.
+
+We would rather temporarily disable an unreliable feature than pretend it is working correctly.
 
 ⸻
 
-Installation
+📥 Installation Guide
+
+📱 Android — Termux
+
+Tested No root required
 
 Requirements
 
-* Python 3.10 or newer
-* Internet connection
-* aiohttp
+* Android device.
+* Termux.
+* Git.
+* Python 3.13 or newer, if available and supported by the dependencies.
+* Internet connection.
 
-Install dependencies
+Step 1 — Update Termux
 
-python -m pip install aiohttp
+pkg update && pkg upgrade -y
 
-Download the project
+Step 2 — Install Git and Python
 
-git clone 
-https://github.com/Publicdefenses/Discord-username-checker.git
+pkg install git python -y
 
+Step 3 — Clone the repository
 
-cd the folder or if you downloaded .py do nano sniper.py paste the code after that python sniper.py if you don’t have everything, it will automatically download it for you and then it will start up
+git clone https://github.com/Publicdefenses/Discord-username-checker.git
 
-Run
+Step 4 — Enter the project directory
+
+cd Discord-username-checker
+
+Step 5 — Install requirements
+
+pip install -r requirements.txt
+
+Step 6 — Launch Sniper
 
 python sniper.py
 
-Check one username
+When the program starts, choose your preferred interface.
 
-python sniper.py -u example
-
-Check usernames from a file
-
-python sniper.py -f usernames.txt
-
-Additional options
-
-python sniper.py --help
+No root access, bootloader unlocking, or Android system modifications are required.
 
 ⸻
 
-Current development status
+💻 Windows 10
 
-We want to be upfront about the current release.
+Tested
 
-The developer has tested the core functionality on Android Termux. The first public release is still being improved, and not every feature or platform has been independently verified.
+Requirements
 
-Known limitations
+* Windows 10.
+* Python 3.13 or newer.
+* Internet connection.
 
-* The webhook functionality is not working correctly yet and is being investigated for a future update.
-* Windows, Linux, and macOS compatibility still need testing.
-* Discord can change or restrict the endpoint used by this project.
-* An availability result does not guarantee that Discord will allow a username to be claimed.
+Step 1 — Download the project
 
-We would rather tell people about a problem than pretend it does not exist.
+Visit:
 
-⸻
+https://github.com/Publicdefenses/Discord-username-checker
 
-What’s coming next?
+Download the repository ZIP and extract it.
 
-The first release is only the beginning. There are several improvements we want to work on.
+Step 2 — Install Python
 
-Planned features
+Download Python:
 
-1. Webhook system rebuild
+https://www.python.org/downloads/
 
-* Rebuild the notification system.
-* Add more reliable webhook delivery.
-* Improve error reporting.
-* Add webhook testing.
-* Improve notification settings.
-* Make delivery status easier to understand.
+Install Python 3.13 or newer. Python 3.14.x is recommended if all project dependencies support it.
 
-2. Built-in wordlist generator
+During installation, enable:
 
-* Generate three-character usernames.
-* Generate four-character usernames.
-* Generate lowercase letter combinations.
-* Generate alphanumeric combinations.
-* Support custom character sets and lengths.
-* Save generated wordlists automatically.
-* Include duplicate prevention and generation progress.
+Add Python to PATH
 
-3. Better monitoring
+Step 3 — Install requirements
 
-* Improve continuous monitoring.
-* Improve queue management.
-* Improve result tracking.
-* Add more monitoring controls.
-* Improve recovery and error handling.
+Open the extracted project folder and run:
 
-4. Improved terminal interface
+requirements.cmd
 
-* More detailed statistics.
-* Better progress reporting.
-* Cleaner output.
-* More useful diagnostics.
-* Easier configuration.
+This installs the project’s required Python dependencies.
 
-5. Expanded platform support
+Step 4 — Start Sniper
 
-* Test Windows compatibility.
-* Test Linux distributions.
-* Test macOS.
-* Improve installation instructions for different environments.
-* Investigate compatibility problems reported by users.
+Double-click:
 
-6. More features and improvements
+sniper.py
 
-* Better configuration options.
-* Improved performance and reliability.
-* More useful result management.
-* Better documentation.
-* Community-requested features.
+Alternatively, open Command Prompt in the project folder:
 
-These are development goals, not promises that every feature is already available in version 1.0.0.
+python sniper.py
+
+Step 5 — Select your interface
+
+Choose:
+
+* Classic Terminal
+* Modern Web Dashboard
 
 ⸻
 
-Why is this project free?
+🐧 Linux
 
-Honestly, one of the reasons I started working on this project is that I got tired of seeing useful tools and features being locked behind subscriptions, payments, and unnecessary restrictions.
+Not officially tested
 
-I don’t think everyone should have to pay just to access a useful developer tool.
+Linux compatibility is expected but has not yet been independently confirmed.
 
-I want DISCORD CHECKER to remain accessible, and I want people to be able to use it, learn from it, contribute to it, and suggest improvements.
+Requirements
 
-There is no reason a small independent project cannot aim to provide useful features without charging people for everything.
+* Linux distribution.
+* Python 3.13 or newer.
+* Git.
+* Internet connection.
 
-⸻
+Install Git and Python using your distribution’s package manager.
 
-Transparency about AI
+Clone the repository:
 
-This project is developed by one person using AI assistance.
+git clone https://github.com/Publicdefenses/Discord-username-checker.git
 
-We are not going to hide that or pretend that every line of code was written without AI.
+Enter the folder:
 
-AI is used as a development assistant for things like:
+cd Discord-username-checker
 
-* Code improvements.
-* Debugging assistance.
-* Feature development.
-* Documentation.
-* Testing ideas.
-* Troubleshooting.
+Create a virtual environment:
 
-The project direction, decisions, testing, and responsibility for releases remain with the developer.
+python3 -m venv .venv
 
-We believe being honest about AI assistance is better than pretending otherwise.
+Activate it:
 
-⸻
+source .venv/bin/activate
 
-Responsible use
+Install requirements:
 
-This project is intended for username availability checking and educational development purposes.
+python -m pip install -r requirements.txt
 
-Please respect Discord’s Terms of Service, API restrictions, and rate limits. Do not use the project to flood Discord’s services, bypass restrictions, or automate activity in ways that violate its rules.
+Launch:
 
-Availability checks are not a guarantee that a username can be registered or claimed.
+python sniper.py
 
 ⸻
 
-Contributing
+🔒 Security & Privacy
 
-Contributions, bug reports, compatibility reports, and feature suggestions are welcome.
-
-If you find a problem, open a GitHub issue and provide enough information for us to investigate it.
-
-We are especially interested in reports from Windows, Linux, and macOS users as we work toward broader platform support.
+* No Android root access required.
+* No bootloader unlocking required.
+* Dashboard runs locally.
+* No proxy subscription is included.
+* Users provide their own proxy configurations.
+* Keep webhook URLs and credentials private.
+* Failed network requests must never be treated as successful checks.
+* Respect Discord’s rate limits and service rules.
 
 ⸻
 
-Final note
+❓ Troubleshooting
 
-DISCORD CHECKER is an independent project, and this is just the beginning.
+Python is not recognized on Windows
 
-There is one developer, one AI assistant, and a lot of work still ahead.
+Reinstall Python and enable Add Python to PATH.
 
-We want to keep improving the project, add more useful features, expand compatibility, and make it accessible to people who do not want to pay for every tool they use.
+Requirements fail to install
 
-More features are coming. More improvements are coming. And we are just getting started.
+Check your Python version, internet connection, and project dependencies.
 
-Thank you to everyone who checks out the project, reports bugs, tests it on different devices, and helps us improve it.
+Termux cannot find sniper.py
 
-— PublicDefenses
+Make sure you are inside the correct directory:
+
+cd Discord-username-checker
+
+Dashboard does not open
+
+Check that Sniper started successfully and that the local dashboard server is running.
+
+Webhook Center reports an error
+
+The web Webhook Center is currently under maintenance. The HTTP 400 / Discord 50067 error is one of the issues being investigated.
+
+⸻
+
+🔗 Official Links
+
+GitHub Repository
+
+https://github.com/Publicdefenses/Discord-username-checker
+
+Git Clone
+
+git clone https://github.com/Publicdefenses/Discord-username-checker.git
+
+Python Downloads
+
+https://www.python.org/downloads/
+
+⸻
+
+👻 About PublicDefenses
+
+Sniper is developed by PublicDefenses.
+
+We are continuously working on improvements, bug fixes, interface upgrades, and additional functionality.
+
+Thank you for testing the project, reporting bugs, and supporting development.
+
+More updates are coming.
