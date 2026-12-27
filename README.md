@@ -186,7 +186,7 @@ No root access, bootloader unlocking, or Android system modifications are requir
 
 💻 Windows 10
 
-Tested
+Tested need fixing 
 
 Requirements
 
